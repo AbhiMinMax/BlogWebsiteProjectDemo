@@ -1,0 +1,25 @@
+<% layout('layouts/boilerplate')%>
+
+<h1>All Blogs</h1>
+<div>
+    <a href="/blogs/new">Create New Blog</a>
+</div>
+<% for (let blg of blog){%>
+    <div class="card" mb-3>
+        <div class="row">
+            <div class="col-md-4">
+                <img class="img-fluid" alt="" src="<%=blg.image%>">
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h5 class="card-title"><%= blg.title %> </h5>
+                    <p class="card-text"><%= blg.description %></p>
+                    <p class="card-text">
+                        <small class="text-muted"><%= blg.location%></small>
+                    </p>
+                    <a class="btn btn-primary" href="/blogs/<%=blg._id%>">View <%=blg.title%></a>
+                </div>
+            </div>
+        </div>
+    </div>
+<% }%>
